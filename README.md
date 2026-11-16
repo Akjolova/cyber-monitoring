@@ -11,3 +11,4 @@
 - Изучение Linux
 - Работа с Git
 - Освоение DevOps
+Git repository initialized successfully.
