@@ -1,0 +1,463 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eaf3ff;
+    color: #172b49;
+    min-height: 100vh;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Сол меню */
+.sidebar {
+    width: 253px;
+    min-width: 253px;
+    background: linear-gradient(180deg, #101e38, #09152d);
+    color: #dceaff;
+    padding: 28px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 10px 30px;
+}
+
+.brand-logo {
+    font-size: 42px;
+    color: #69baff;
+}
+
+.brand h2 {
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+.brand small {
+    display: block;
+    color: #9aacc6;
+    margin-top: 8px;
+    font-size: 11px;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: #b7c7df;
+    font-weight: 600;
+    padding: 17px 16px;
+    border-radius: 12px;
+    margin-bottom: 9px;
+    transition: .25s;
+}
+
+nav a:hover,
+nav a.active {
+    background: linear-gradient(100deg, #1267d9, #267eea);
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 10px;
+    color: #a6bad5;
+    font-size: 12px;
+}
+
+.pulse {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #25d889;
+    box-shadow: 0 0 10px #25d889;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .3; }
+}
+
+/* Негизги бөлүк */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 25px 20px;
+    background:
+        radial-gradient(circle at 95% 20%, #b7e5ff, transparent 40%),
+        linear-gradient(120deg, #e9eaff, #d9f2ff);
+}
+
+.topbar {
+    min-height: 108px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffffa0;
+    margin-bottom: 24px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    color: #182c4b;
+}
+
+.topbar p {
+    color: #788da8;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #8296ad;
+    font-size: 12px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #ffffffa8;
+    color: #1765bc;
+    font-weight: bold;
+}
+
+/* Кызмат карточкалары */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.service-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 97px;
+    padding: 16px;
+    border: 1px solid #ffffff;
+    border-radius: 15px;
+    background: #ffffff80;
+    box-shadow: 0 7px 22px #52799c16;
+    transition: .25s;
+    cursor: default;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    background: #ffffffd9;
+    box-shadow: 0 12px 25px #386d9c25;
+    z-index: 5;
+}
+
+.service-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nginx-icon {
+    color: #17804b;
+    background: #e4f7ec;
+}
+
+.php-icon {
+    color: #5653a5;
+    background: #eeebff;
+    font-size: 17px;
+}
+
+.mysql-icon {
+    color: #1685bd;
+    background: #e2f3ff;
+}
+
+.linux-icon {
+    color: #d66a36;
+    background: #fff0e6;
+}
+
+.service-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.service-info h3 {
+    font-size: 16px;
+    color: #172b49;
+}
+
+.service-info p {
+    font-size: 11px;
+    color: #899bb1;
+    margin-top: 5px;
+}
+
+.status {
+    font-size: 10px;
+    font-weight: bold;
+    padding: 7px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.status.online {
+    color: #28764d;
+    background: #e3f7e9;
+}
+
+.status.offline {
+    color: #bc3535;
+    background: #ffe3e3;
+}
+
+/* Курсор келгенде гана ачылуучу маалымат */
+.tooltip {
+    position: absolute;
+    z-index: 20;
+    left: 0;
+    top: calc(100% + 10px);
+    width: 310px;
+    max-width: min(310px, 85vw);
+    padding: 18px;
+    background: #ffffffed;
+    backdrop-filter: blur(15px);
+    border: 1px solid white;
+    border-radius: 13px;
+    box-shadow: 0 12px 35px #244a7130;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-7px);
+    transition: .2s;
+    pointer-events: none;
+}
+
+.service-card:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.tooltip h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.tooltip p {
+    font-size: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid #eaf0f7;
+    color: #60758e;
+    overflow-wrap: anywhere;
+}
+
+/* Төмөнкү панелдер */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 17px;
+}
+
+.panel {
+    background: #ffffff80;
+    border: 1px solid #ffffff;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 7px 22px #52799c12;
+}
+
+.panel h2,
+.system-panel h2 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e3eaf3;
+    padding-bottom: 15px;
+    margin-bottom: 12px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+}
+
+.live-label {
+    font-size: 10px;
+    color: #208c62;
+    font-weight: bold;
+}
+
+.event-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #e9eff6;
+    font-size: 12px;
+    color: #657991;
+}
+
+.event-dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    border-radius: 50%;
+    background: #30a77b;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+}
+
+.actions-grid button {
+    min-height: 66px;
+    border: 1px solid #dce9f5;
+    background: #f4f9ff;
+    color: #29445f;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.actions-grid button:hover {
+    background: #dceeff;
+    border-color: #75b6ed;
+}
+
+/* Системалык маалымат */
+.system-panel {
+    margin-top: 18px;
+}
+
+.system-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.system-grid div {
+    background: #ffffff9c;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.system-grid span,
+.system-grid strong {
+    display: block;
+}
+
+.system-grid span {
+    font-size: 11px;
+    color: #7e91a8;
+}
+
+.system-grid strong {
+    margin-top: 9px;
+    font-size: 17px;
+    color: #1c4771;
+}
+
+footer {
+    padding: 22px 0 8px;
+    text-align: center;
+    font-size: 10px;
+    color: #879bb2;
+}
+
+/* Телефон жана планшет */
+@media(max-width: 1100px) {
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .system-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 72px;
+        min-width: 72px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0 0 25px;
+    }
+
+    .brand > div:last-child,
+    nav a span,
+    .sidebar-footer {
+        display: none;
+    }
+
+    nav a {
+        justify-content: center;
+        padding: 15px 5px;
+    }
+
+    .main-content {
+        padding: 0 12px 15px;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .profile > span {
+        display: none;
+    }
+
+    .service-grid,
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        min-height: 85px;
+    }
+
+    .tooltip {
+        width: 270px;
+    }
+}
+
